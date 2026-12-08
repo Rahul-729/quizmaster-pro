@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuizMaster Pro — Advanced Quiz App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <!-- Top Navigation Bar -->
+        <header class="top-bar">
+            <div class="brand">
+                <span class="brand-icon">⚡</span>
+                <span>QuizMaster Pro</span>
+            </div>
+            <div class="top-controls">
+                <button id="sound-toggle" class="icon-btn" title="Toggle Sound">🔊</button>
+                <button id="theme-toggle" class="icon-btn" title="Toggle Theme">☀️</button>
+            </div>
+        </header>
+
+        <!-- 1. HOME / SETUP SCREEN -->
+        <section id="home-screen" class="card">
+            <div class="hero">
+                <h1>Test Your Knowledge</h1>
+                <p>Customize your quiz, use lifelines wisely, and climb the leaderboard.</p>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label for="player-name">Player Name</label>
+                    <input type="text" id="player-name" placeholder="Enter your name (e.g., Rahul)" maxlength="24" />
+                </div>
+
+                <div class="form-group">
+                    <label for="category-select">Category</label>
+                    <select id="category-select">
+                        <option value="all">All Categories</option>
+                        <option value="Web Dev">Web Development</option>
+                        <option value="JavaScript">JavaScript</option>
+                        <option value="Science & Tech">Science & Tech</option>
+                        <option value="General Knowledge">General Knowledge</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="difficulty-select">Difficulty</label>
+                    <select id="difficulty-select">
+                        <option value="all">Mixed</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="count-select">Questions</label>
+                    <select id="count-select">
+                        <option value="5">5 Questions</option>
+                        <option value="10" selected>10 Questions</option>
+                        <option value="15">15 Questions</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="mode-select">Game Mode</label>
+                    <select id="mode-select">
+                        <option value="timed">Timed Mode (20s/question)</option>
+                        <option value="practice">Practice Mode (No timer)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="action-row">
+                <button id="start-btn" class="btn btn-primary">Start Quiz</button>
+                <button id="view-leaderboard-btn" class="btn btn-secondary">🏆 Leaderboard</button>
+            </div>
+        </section>
+
+        <!-- 2. QUIZ SCREEN -->
+        <section id="quiz-screen" class="card hide">
+            <div class="quiz-top-hud">
+                <div class="hud-left">
+                    <span id="hud-category" class="pill">Web Dev</span>
+                    <span id="difficulty-badge" class="pill diff-easy">Easy</span>
+                </div>
+                <div class="hud-right">
+                    <span id="hud-streak" class="pill streak-pill">🔥 0</span>
+                    <span id="hud-score" class="pill score-pill">0 pts</span>
+                    <button id="quit-btn" class="quit-btn" title="Quit Quiz">✕</button>
+                </div>
+            </div>
+
+            <div class="progress-info">
+                <span id="hud-progress">Question 1 of 10</span>
+                <span id="timer-wrapper" class="timer-wrapper">
+                    ⏱️ <strong id="timer-text">20s</strong>
+                </span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+
+            <div id="timer-track" class="timer-track">
+                <div id="timer-bar" class="timer-bar"></div>
+            </div>
+
+            <h2 id="question-text" class="question-text">Loading question...</h2>
+
+            <!-- Hint Box -->
+            <div id="hint-box" class="hint-box hide">
+                <strong>💡 Hint:</strong> <span id="hint-text"></span>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="options-grid"></div>
+
+            <!-- Lifelines -->
+            <div class="lifelines-bar">
+                <button id="lifeline-5050" class="lifeline-btn" title="Remove 2 wrong answers">
+                    ✂️ 50/50
+                </button>
+                <button id="lifeline-hint" class="lifeline-btn" title="Show a hint">
+                    💡 Hint
+                </button>
+                <button id="lifeline-skip" class="lifeline-btn" title="Skip this question">
+                    ⏭️ Skip
+                </button>
+            </div>
+
+            <!-- Explanation & Next -->
+            <div id="explanation-box" class="explanation-box hide">
+                <strong>Explanation:</strong>
+                <p id="explanation-text"></p>
+            </div>
+
+            <button id="next-btn" class="btn btn-primary hide">Next Question →</button>
+            <p class="shortcut-hint">Shortcuts: Keys 1–4 to answer • Enter for Next</p>
+        </section>
+
+        <!-- 3. RESULT & REVIEW SCREEN -->
+        <section id="result-screen" class="card hide">
+            <div class="result-hero">
+                <div id="result-badge" class="result-badge">🏆</div>
+                <h1 id="result-title">Quiz Complete!</h1>
+                <p id="result-subtitle"></p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-label">Total Points</span>
+                    <strong id="final-points" class="stat-value">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Accuracy</span>
+                    <strong id="final-accuracy" class="stat-value">0%</strong>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Correct</span>
+                    <strong id="final-correct" class="stat-value">0/0</strong>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Best Streak</span>
+                    <strong id="final-streak" class="stat-value">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Time Taken</span>
+                    <strong id="final-time" class="stat-value">0s</strong>
+                </div>
+            </div>
+
+            <div class="action-row">
+                <button id="play-again-btn" class="btn btn-primary">↻ Play Again</button>
+                <button id="result-leaderboard-btn" class="btn btn-secondary">🏆 Leaderboard</button>
+                <button id="home-btn" class="btn btn-outline">🏠 Home</button>
+            </div>
+
+            <div class="review-section">
+                <div class="review-header">
+                    <h3>Answer Review</h3>
+                    <div class="filter-tabs">
+                        <button id="review-filter-all" class="filter-tab active">All</button>
+                        <button id="review-filter-wrong" class="filter-tab">Incorrect Only</button>
+                    </div>
+                </div>
+                <div id="review-list" class="review-list"></div>
+            </div>
+        </section>
+
+        <!-- 4. LEADERBOARD SCREEN -->
+        <section id="leaderboard-screen" class="card hide">
+            <div class="lb-header">
+                <h2>🏆 High Scores</h2>
+                <button id="clear-leaderboard-btn" class="btn-danger-small">Clear All</button>
+            </div>
+
+            <div class="table-wrap">
+                <table class="lb-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Player</th>
+                            <th>Category</th>
+                            <th>Accuracy</th>
+                            <th>Points</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body"></tbody>
+                </table>
+            </div>
+
+            <p id="empty-leaderboard" class="empty-msg hide">
+                No scores recorded yet. Complete a quiz to appear here!
+            </p>
+
+            <button id="lb-back-btn" class="btn btn-primary" style="margin-top: 1.5rem;">
+                ← Back to Home
+            </button>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
